@@ -1,6 +1,6 @@
 """Build data.jsonl from the curated item list below.
 
-Every item was checked by hand against the official text at source_url.
+Every item was checked against the official text at source_url.
 Run: python3 build_data.py
 """
 import json
