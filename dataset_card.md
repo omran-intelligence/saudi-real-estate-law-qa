@@ -20,7 +20,7 @@ configs:
 
 # Saudi Real Estate Law Q&A Benchmark
 
-88 bilingual (English/Arabic) question-answer pairs on Saudi real estate law and regulation:
+78 bilingual (English/Arabic) question-answer pairs on Saudi real estate law and regulation:
 the Real Estate Transaction Tax, the 2025 law on real estate ownership by non-Saudis, the 2025 Riyadh rent
 measures and Ejar, the Real Estate Brokerage Law, white land fees, off-plan sale and lease,
 and strata (real estate units) ownership.

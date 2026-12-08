@@ -1,7 +1,7 @@
 # Saudi Real Estate Law Q&A Benchmark
 
 A small bilingual (English / Arabic) question-answer benchmark for testing how well
-AI models know Saudi Arabian real estate law and regulation. It contains 88 items.
+AI models know Saudi Arabian real estate law and regulation. It contains 78 items.
 
 Topics covered:
 
