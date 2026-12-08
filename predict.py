@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SYSTEM_PROMPT = (
     "You answer questions on Saudi Arabian real estate law. "
     "Reply with the short answer only, in English, with no explanation: "
-    "a number with its unit written in digits (for example '60 days', 'SAR 1,000,000', '5%'), "
+    "a number with its unit written in digits (for example '45 days', 'SAR 7,500', '3%'), "
     "a name, a short phrase, or 'yes' / 'no'."
 )
 
@@ -65,6 +65,8 @@ def main(argv=None):
     if not args.model and not args.reference:
         ap.error("give --model NAME, or --reference to test the pipeline without a model")
 
+    if not os.path.exists(args.data):
+        sys.exit(f"error: {args.data} not found. Put data.jsonl next to predict.py, or pass --data PATH.")
     with open(args.data, encoding="utf-8") as fh:
         rows = [json.loads(line) for line in fh if line.strip()]
     rows = rows[: args.limit] if args.limit else rows

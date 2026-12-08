@@ -21,4 +21,23 @@ assert normalise("SAR 1,000,000") == normalise("sar 1000000")
 assert normalise("5 %") == "5%"
 assert normalise("٥٪") == "5%"
 assert normalise("SR ١٬٠٠٠٬٠٠٠") == normalise("SAR 1,000,000")
+
+# Same answer, different format: must match.
+SAME = [
+    ("1,000,000 SAR", "SAR 1,000,000"), ("SAR 1 million", "SAR 1,000,000"), ("200000 riyals", "SAR 200,000"),
+    ("5 percent", "5%"), ("five per cent", "5%"), ("**60 days**", "60 days"), ('"60 days"', "60 days"),
+    ("sixty days", "60 days"), ("one hundred and eighty days", "180 days"), ("five years", "5 years"),
+    ("one", "1"), ("three quarters", "75%"), ("3/4", "75%"), ("REGA", "Real Estate General Authority"),
+    ("Real Estate General Authority board", "REGA board"), ("Mecca and Medina", "Makkah and Madinah"),
+    ("The seller", "seller"),
+]
+for a, b in SAME:
+    assert normalise(a) == normalise(b), (a, normalise(a), normalise(b))
+
+# Different answers: must not match.
+DIFFERENT = [("6 days", "60 days"), ("15%", "5%"), ("SAR 100,000", "SAR 1,000,000"), ("50%", "75%"),
+             ("2", "1"), ("no", "yes"), ("tenant", "seller")]
+for a, b in DIFFERENT:
+    assert normalise(a) != normalise(b), (a, b)
+
 print(f"ok: {len(data)} rows")

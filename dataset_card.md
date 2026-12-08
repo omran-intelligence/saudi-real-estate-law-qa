@@ -45,22 +45,27 @@ Within how many days can a decision of the violations committee under the 2025 f
 
 ## Score a model
 
-Write one line per item to `predictions.jsonl`, as `{"id": "sare-020", "prediction": "60 days"}`,
-then run `eval.py` (in the Files tab):
+Write one line per item to `predictions.jsonl`, as `{"id": "sare-020", "prediction": "60 days"}`.
+Download `eval.py` and `data.jsonl` from the Files tab into the same folder (`eval.py` reads
+`data.jsonl` from its own folder, or from `--data PATH`), then run:
 
 ```
 python3 eval.py predictions.jsonl --errors
 ```
 
-`predict.py` (Files tab, standard library only) does the asking for you through any
-OpenAI-compatible endpoint, including a local Ollama or vLLM server:
+`predict.py` (Files tab, standard library only, also needs `data.jsonl` next to it) does
+the asking for you through any OpenAI-compatible endpoint, including a local Ollama or
+vLLM server:
 `python3 predict.py --model <name>`. Run `python3 predict.py --reference` first to check
 the pipeline: it writes the reference answers and must score 78/78.
 
-`eval.py` counts exact matches on `short_answer` after light normalisation (case, spaces,
-thousands separators, Arabic-Indic digits, "riyals"/"SR" read as "SAR"). 17 short answers
-are phrases of four words or more that a model may word differently, so read the
-`--errors` list or grade `answer_en` with a judge model for those.
+`eval.py` counts exact matches on `short_answer` after removing format differences: case,
+spaces, markdown and quotes, thousands separators, Arabic-Indic digits, number words
+("sixty days" matches "60 days"), "million", "percent", "three quarters" as 75%, the
+currency before or after the amount, and "REGA" for "Real Estate General Authority".
+Extra words still score 0 ("1 property" against "1"). 17 short answers are phrases of
+four words or more that a model may word differently, so read the `--errors` list or
+grade `answer_en` with a judge model for those.
 
 ## Contents
 

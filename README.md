@@ -59,8 +59,9 @@ with open("predictions.jsonl", "w", encoding="utf-8") as f:
         f.write(json.dumps({"id": row["id"], "prediction": my_model(row["question_en"])}) + "\n")
 ```
 
-Then `python3 eval.py predictions.jsonl` (`eval.py` is in this repository and in the
-dataset's Files tab).
+Then put `eval.py` and `data.jsonl` in the same folder as `predictions.jsonl` (both are in
+this repository and in the dataset's Files tab) and run `python3 eval.py predictions.jsonl`.
+`eval.py` reads `data.jsonl` from its own folder unless you pass `--data PATH`.
 
 ## One item
 
@@ -110,17 +111,22 @@ transaction data.
 
 ## Scoring
 
-`eval.py` counts a prediction as correct when it equals `short_answer` after light
-normalisation: lower case, collapsed spaces, no thousands separators, Arabic-Indic
-digits read as 0-9, "riyals" and "SR" read as "SAR", trailing punctuation dropped.
-It prints the overall score and the score by difficulty. Missing ids score 0 and are
-reported.
+`eval.py` counts a prediction as correct when it equals `short_answer` once format
+differences are removed from both sides. It ignores case, extra spaces, markdown bold,
+backticks, double quotes, thousands separators, trailing punctuation and a leading
+"the". It reads Arabic-Indic digits as 0-9 and number words as digits, so "sixty days"
+matches "60 days". "1 million" becomes 1000000, "percent" becomes "%", and "three
+quarters" or "3/4" becomes 75%. "Riyals", "SR" and "SAR" are the same currency,
+written before or after the amount. "REGA" matches "Real Estate General Authority",
+and "Mecca" and "Medina" match "Makkah" and "Madinah". The script prints the overall
+score and the score by difficulty. Missing ids score 0 and are reported.
 
-Exact match is strict. 17 of the 78 short answers are phrases of four words or more,
-such as "non-payment, structural defects, own use", and a model that knows the rule
-will often word them differently. Read the `--errors` list, or grade `answer_en` with
-a judge model or by hand for those items. With 78 items, one answer moves the score by
-about 1.3 points.
+Anything more than format still scores 0: "1 property" against "1", or "within 60 days"
+against "60 days". 17 of the 78 short answers are phrases of four words or more, such
+as "non-payment, structural defects, own use", and a model that knows the rule will
+often word them differently. Read the `--errors` list, or grade `answer_en` with a judge
+model or by hand for those items. With 78 items, one answer moves the score by about
+1.3 points.
 
 ## Files
 
